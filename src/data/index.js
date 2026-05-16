@@ -27,7 +27,7 @@ export const PROFILE = {
   ],
   skills: [
     "Kubernetes", "Terraform", "AWS Cloud", "Python", "Git", "GitHub Actions",
-    "ArgoCD", "Prometheus", "Grafana", "Loki",
+    "ArgoCD", "Prometheus", "Grafana", "Loki", "Tempo"
   ],
   social: [
     { label: "GitHub", href: "https://github.com/Hwara" },
@@ -100,8 +100,9 @@ export const CERTIFICATE = [
 ];
 
 export const PROJECTS = [
+
   {
-    id: 1,
+    id: 0,
     title: "공연 티켓팅 서비스 및 운영 효율화를 위한 백오피스 시스템",
     desc: "공연 티켓팅 서비스 라는 제품과 이를 효율적으로 운영하기 위한 백오피스 시스템의 설계 및 구현",
     tags: ["React", "Spring Boot", "Kubernetes", "Terraform", "AWS Cloud",
@@ -111,6 +112,19 @@ export const PROJECTS = [
     year: "2025",
     emoji: "◎",
     github: "https://github.com/Hwara/ddcn41-project",
+  },
+  {
+    id: 1,
+    title: "MicroMart",
+    desc: "Loki, Grafana, Tempo, Prometheus를 실제 서비스 간 연쇄 호출 위에서 학습하기 위한 이커머스 주문 관리 마이크로서비스 애플리케이션",
+    tags: ["FastAPI", "Python",
+      "Kubernetes", "Loki", "Grafana", "Tempo", "Prometheus",
+      "NATS", "OpenTelemetry", "k6", "Docker", ,
+      "PostgreSQL", "Redis",],
+    category: "Infra",
+    year: "2026 (진행중)",
+    emoji: "◈",
+    github: "https://github.com/Hwara/micro-mart",
   },
   {
     id: 2,
