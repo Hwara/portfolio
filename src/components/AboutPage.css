@@ -23,26 +23,19 @@
   gap: var(--space-6);
 }
 
-.about__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 .about__section-title {
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text);
   line-height: 1.4;
-  white-space: pre-line;
-  /* \n 줄바꿈 처리 */
+  text-wrap: balance;
 }
 
 .about__section-body {
   font-size: var(--text-base);
   color: var(--color-text-muted);
   line-height: 1.8;
-  max-width: 58ch;
+  max-width: 42rem;
   word-break: keep-all;
   overflow-wrap: break-word;
 }

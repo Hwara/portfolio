@@ -1,37 +1,47 @@
-import { useState, useEffect } from 'react'
-import Nav from './components/Nav.jsx'
-import Footer from './components/Footer.jsx'
-import HomePage from './components/HomePage.jsx'
-import AboutPage from './components/AboutPage.jsx'
-import ProjectsPage from './components/ProjectsPage.jsx'
+import { useEffect, useState } from 'react'
+import Nav from './components/Nav'
+import Footer from './components/Footer'
+import HomePage from './components/HomePage'
+import AboutPage from './components/AboutPage'
+import ProjectsPage from './components/ProjectsPage'
+import ProjectDetail from './components/ProjectDetail'
+import { PROJECTS } from './data'
+import './styles/case.css'
 
+const current = () => location.hash.slice(1) || '/'
 export default function App() {
-  const [page, setPage] = useState('Home')
-
-  // 시스템 다크모드 초기 적용
+  const [url, setUrl] = useState(current)
   useEffect(() => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const current = document.documentElement.getAttribute('data-theme')
-    if (!current) {
-      document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light')
-    }
+    function change() { setUrl(current()) }
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
   }, [])
+  const path = url.split('?')[0]
+  const [, route, slug, section] = path.split('/')
+  const project = PROJECTS.find(p => p.slug === slug)
+  const page = route === 'projects' ? 'Projects' : route === 'about' ? 'About' : 'Home'
+  const navigate = p => { location.hash = p === 'Home' ? '/' : '/' + p.toLowerCase() }
 
-  const renderPage = () => {
-    switch (page) {
-      case 'Home':     return <HomePage setPage={setPage} />
-      case 'About':    return <AboutPage />
-      case 'Projects': return <ProjectsPage />
-      default:         return <HomePage setPage={setPage} />
-    }
-  }
+  useEffect(() => {
+    document.title = (project?.title || (page === 'Home' ? 'Cloud Infrastructure Engineer' : page)) + ' | 박진영'
+    const target = section && document.getElementById('case-' + section)
+    if (target) target.scrollIntoView({behavior:'instant'})
+    else window.scrollTo({top:0, behavior:'instant'})
+  }, [path,project,page,section])
 
-  return (
-    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
-      <a href="#main-content" className="sr-only">본문 바로가기</a>
-      <Nav page={page} setPage={setPage} />
-      {renderPage()}
-      <Footer />
-    </div>
-  )
+  return <div style={{ minHeight:'100dvh', display:'flex', flexDirection:'column' }}>
+    <a href="#main-content" className="sr-only" onClick={e => {
+      e.preventDefault()
+      const main = document.querySelector('main')
+      main.tabIndex = -1
+      main.focus()
+    }}>본문 바로가기</a>
+    <Nav page={page} setPage={navigate} />
+    {path === '/' ? <HomePage setPage={navigate} /> :
+      path === '/about' ? <AboutPage /> :
+      path === '/projects' ? <ProjectsPage /> :
+      route === 'projects' && project ? <ProjectDetail key={slug} project={project}/> :
+      <main id="main-content" className="page container"><h1>페이지를 찾을 수 없습니다.</h1><a href="#/projects">프로젝트 목록 →</a></main>}
+    <Footer/>
+  </div>
 }

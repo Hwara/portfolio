@@ -1,33 +1,29 @@
 export const PROFILE = {
   name: "박진영",
   nameEn: "Jinyeong Park",
-  role: "Cloud / Infra Engineer",
-
-  bio: "하드웨어 개발부터 클라우드 인프라까지, 시스템 전 계층을 직접 다뤄본 엔지니어",
+  role: "Cloud Infrastructure Engineer",
+  bio: "시스템의 동작 원리를 이해하고, 직접 검증하며 문제를 해결하는 엔지니어입니다.",
   about: [
-    {
-      title: "하드웨어 회로부터 클라우드 인프라까지, 시스템 전 계층을 직접 다뤄본 엔지니어",
-      body: "중학생 때부터 서버와 인프라에 관심이 있었지만, 가정 형편으로 전기/전자 전공 실업계 고등학교에 진학하였습니다. 졸업 후 산업용 모니터링 제품을 개발하는 회사에서 회로 설계, 펌웨어, 소프트웨어까지 제품 하나를 처음부터 끝까지 만드는 경험을 5년간 쌓았고, 본래 관심사였던 클라우드/인프라 분야로 전환하기로 결심했습니다."
-    },
-    {
-      title: "다양한 트러블슈팅 경험",
-      body: "하드웨어 개발에서 얻은 다양한 트러블슈팅 경험은 클라우드에서도 그대로 적용되었습니다. 노이즈 신호 문제를 수십 번의 시제품 디버깅을 통해 원인을 좁혀가던 방식이, AWS LB Controller를 통해 생성된 ELB의 Target Group이 지정되지 않는 에러 너머 근본적인 원인인 providerID 누락을 찾아내는 과정과 별반 다르지 않았습니다."
-
-    },
-    {
-      title: "전환 후 1년, CKA 취득과 부트캠프 1위 수료",
-      body: "새로운 기술이나 지식을 접할 때마다 이를 적극적으로 학습해 클라우드 부트캠프를 1위의 성적으로 수료하고 CKA를 취득했습니다. 현재는 Kubernetes, Terraform, AWS를 중심으로 인프라 자동화와 운영 효율화에 집중하고 있습니다."
-    },
+    "5년 3개월간 산업용 모니터링 시스템의 하드웨어와 펌웨어를 개발했습니다. 회로 설계부터 펌웨어 구현, 현장 테스트와 유지보수까지 담당했습니다. 현장에서 전력 측정값이 예상과 다르면 외부 장비와의 통신부터 제품 내부의 데이터 처리, 전력 계측 칩의 동작까지 차례로 확인했습니다. 어느 단계에서 값이 달라지는지 찾는 것이 문제 해결의 출발점이었습니다.",
+    "전력 데이터를 측정하고 전달하는 제품을 만들면서, 장치가 정확하게 측정한 값도 안정적으로 수집되고 전달되어야 현장에서 활용할 수 있다는 점을 체감했습니다. 데이터가 장치를 떠난 뒤 어떤 경로를 거쳐 사용자에게 도달하는지에 관심을 갖게 되었고, 클라우드 인프라로 직무를 전환했습니다.",
+    "이후 구름 클라우드 네이티브 엔지니어링 부트캠프를 우수 수료하고 CKA를 취득했습니다. 팀 프로젝트에서는 애플리케이션 개발부터 AWS 기반 Kubernetes 클러스터 구축, Terraform을 활용한 인프라 자동화까지 경험하며 서비스가 사용자에게 제공되는 전반적인 과정을 이해할 수 있었습니다.",
+    "인프라를 구축하고 서비스를 배포하는 경험을 쌓으면서 서비스 운영 과정에 대한 궁금증이 생겼습니다. 여러 마이크로서비스를 거치는 요청이 실패했을 때 원인을 어떻게 파악할 수 있는지, 특정 서비스의 장애가 전체 시스템에 어떤 영향을 미치는지 직접 확인하고 싶었습니다. 이를 위해 개인 프로젝트인 MicroMart를 진행하며 마이크로서비스 환경을 구축하고, 장애를 재현하고 관찰성 데이터를 분석하는 실험을 진행했습니다.",
+    "새로운 기술을 학습할 때는 직접 환경을 구축하고 예상했던 동작과 실제 결과를 비교하며 이해하는 과정을 중요하게 생각합니다. 또한 문제를 해결하는 과정에서 세운 가설과 검증 결과, 시행착오를 문서화하여 이후 유사한 문제를 해결하거나 다른 사람과 경험을 공유할 수 있도록 기록하고 있습니다."
   ],
   contact: { email: "hwara1221@gmail.com", location: "부산, 대한민국" },
-  stats: [
-    { num: "5+", label: "Years Experience" },
-    { num: "6", label: "Projects Done" },
-    { num: "7", label: "자격 취득" },
-  ],
-  skills: [
-    "Kubernetes", "Terraform", "AWS Cloud", "Python", "Git", "GitHub Actions",
-    "ArgoCD", "Prometheus", "Grafana", "Loki", "Tempo"
+  highlights: [
+    {
+      title: "System Engineering",
+      description: "5년 3개월간 산업용 시스템의 하드웨어 및 펌웨어 개발",
+    },
+    {
+      title: "Cloud Infrastructure",
+      description: "AWS · Kubernetes 기반 인프라 설계 및 구축 자동화",
+    },
+    {
+      title: "Observability & Reliability",
+      description: "분산 시스템 관찰성 구축 및 장애 재현·분석",
+    },
   ],
   social: [
     { label: "GitHub", href: "https://github.com/Hwara" },
@@ -37,13 +33,14 @@ export const PROFILE = {
 
 export const EXPERIENCES = [
   {
-    period: "2019 - 2025",
+    period: "2019.12 – 2025.03",
     company: "(주)솔루윈스",
     role: "기업부설연구소 주임연구원",
     desc: [
       "산업용 측정/제어 제품의 회로 설계, PCB Artwork, 펌웨어 개발 등 전반적인 프로젝트를 주도",
       "전력 모니터링 장치 등 5개 이상 제품의 개발 실무 담당",
-      "현장 제품 설치 및 시스템 유지보수",
+      "STM32 기반 펌웨어 및 RS485 Modbus RTU 통신 구현",
+      "공장 테스트베드 설치, 측정·통신 오류 분석과 시스템 유지보수",
     ]
   },
 ];
@@ -99,30 +96,30 @@ export const CERTIFICATE = [
   },
 ];
 
-export const PROJECTS = [
+const catalog = [
 
   {
     id: 0,
     title: "공연 티켓팅 서비스 및 운영 효율화를 위한 백오피스 시스템",
-    desc: "공연 티켓팅 서비스 라는 제품과 이를 효율적으로 운영하기 위한 백오피스 시스템의 설계 및 구현",
+    desc: "4인 팀에서 AWS 인프라를 설계하고 EC2 기반 Kubernetes 클러스터를 구축했습니다. Terraform으로 초기화 순서를 제어하고 ALB 연동 장애를 해결했습니다.",
     tags: ["React", "Spring Boot", "Kubernetes", "Terraform", "AWS Cloud",
       "GitHub Actions", "ArgoCD", "Falco",
       "Docker", "Linux", "Git",],
     category: "Infra",
-    year: "2025",
+    year: "2025.08 – 11",
     emoji: "◎",
     github: "https://github.com/Hwara/ddcn41-project",
   },
   {
     id: 1,
     title: "MicroMart",
-    desc: "Loki, Grafana, Tempo, Prometheus를 실제 서비스 간 연쇄 호출 위에서 학습하기 위한 이커머스 주문 관리 마이크로서비스 애플리케이션",
+    desc: "주문·결제 서비스를 Kubernetes에 배포하고 결제 지연과 재고 경합을 재현했습니다. 로그·메트릭·트레이스를 수집하고 GitOps 배포 환경을 구축했습니다.",
     tags: ["FastAPI", "Python",
       "Kubernetes", "Loki", "Grafana", "Tempo", "Prometheus",
-      "NATS", "OpenTelemetry", "k6", "Docker", ,
+      "NATS", "OpenTelemetry", "k6", "Docker",
       "PostgreSQL", "Redis",],
     category: "Infra",
-    year: "2026 (진행중)",
+    year: "2026.04 – 05",
     emoji: "◈",
     github: "https://github.com/Hwara/micro-mart",
   },
@@ -169,7 +166,7 @@ export const PROJECTS = [
   },
   {
     id: 6,
-    title: "RS485 Modbus RTU 통신 기반 자사 제품 검사 프로그램",
+    title: "RS485 Modbus RTU 기반 제품 검사 프로그램",
     desc: "자사 제품을 테스트하기 위한 Debugging 및 Logging 프로그램 개발",
     tags: ["Python", "RS485 Modbus", "PyQt5", "SQLite3", "MariaDB", "Log"],
     category: "Software",
@@ -178,3 +175,49 @@ export const PROJECTS = [
     github: null,
   },
 ];
+
+export const COMPETENCIES = [
+  {
+    "title": "Cloud Infrastructure & IaC",
+    "items": [
+      "AWS VPC, EC2, IAM, RDS, ElastiCache 기반 클라우드 인프라 설계 및 구축",
+      "Terraform 모듈화를 통한 인프라 구성 재사용 및 S3 Backend 기반 상태 관리",
+      "리소스 생성 순서와 초기화 의존성 분석 및 NAT 인스턴스 준비 상태 확인 자동화"
+    ]
+  },
+  {
+    "title": "Kubernetes & Container",
+    "items": [
+      "Kubespray 기반 Self-managed Kubernetes 클러스터 구축 및 AWS 서비스 연동",
+      "Calico CNI, NGINX Ingress, Gateway API를 활용한 서비스 네트워크 구성",
+      "kubelet 및 컨테이너 로그, Linux 네트워크 상태를 활용한 장애 원인 분석과 복구"
+    ]
+  },
+  {
+    "title": "CI/CD & Automation",
+    "items": [
+      "GitHub Actions 기반 테스트, 정적 분석, 보안 검사 및 컨테이너 이미지 빌드 자동화",
+      "OIDC 기반 AWS 인증 및 S3·CloudFront 배포 자동화",
+      "Kustomize 및 Argo CD 기반 GitOps 배포 환경 구축과 배포 버전 관리"
+    ]
+  },
+  {
+    "title": "Observability & Reliability",
+    "items": [
+      "OpenTelemetry 기반 애플리케이션 계측 및 로그·메트릭·트레이스 수집",
+      "Prometheus, Grafana, Loki, Tempo 기반 모니터링 및 알림 환경 구축",
+      "k6 부하 테스트와 장애 주입을 통한 응답 지연 및 주문 실패 원인 분석"
+    ]
+  },
+  {
+    "title": "Software & System Engineering",
+    "items": [
+      "C 기반 임베디드 시스템 개발 및 RS485·Modbus RTU 산업용 통신 구현",
+      "Python·FastAPI 및 Java 기반 애플리케이션 개발과 마이크로서비스 구성",
+      "시스템 구성 요소별 장애 분석, 기술 검증 및 구축·문제 해결 과정 문서화"
+    ]
+  }
+]
+const slugs = ['ddcn41','micro-mart','power-monitoring','fire-control','oxygen','rf-generator','modbus-tester']
+export const PROJECTS = catalog.map(p => ({...p, slug: slugs[p.id]}))
+export const FEATURED = ['micro-mart','ddcn41','power-monitoring'].map(slug => PROJECTS.find(p => p.slug === slug))
