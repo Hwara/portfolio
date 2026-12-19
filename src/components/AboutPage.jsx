@@ -1,4 +1,4 @@
-import { PROFILE, EXPERIENCES, CERTIFICATE } from '../data/index.js'
+import { COMPETENCIES, PROFILE, EXPERIENCES, CERTIFICATE } from '../data/index.js'
 import './AboutPage.css'
 
 export default function AboutPage() {
@@ -13,20 +13,10 @@ export default function AboutPage() {
         {/* Body */}
         <section className="about__body" aria-label="소개 상세">
           <div className="about__body-text fade-in fade-in-1">
-            {PROFILE.about.map((item, i) => (
-              <div key={i} className="about__section">
-                <h3 className="about__section-title">{item.title}</h3>
-                <p className="about__section-body">{item.body}</p>
-              </div>
+            <h2 className="about__section-title">{PROFILE.bio}</h2>
+            {PROFILE.about.map((paragraph) => (
+              <p key={paragraph} className="about__section-body">{paragraph}</p>
             ))}
-            <div className="about__skills-block">
-              <h3 className="about__section-title">기술 스택</h3>
-              <div className="about__skills">
-                {PROFILE.skills.map((s) => (
-                  <span key={s} className="skill-tag">{s}</span>
-                ))}
-              </div>
-            </div>
           </div>
 
           <aside className="about__sidebar fade-in fade-in-2" aria-label="연락처 및 정보">
@@ -62,6 +52,15 @@ export default function AboutPage() {
           </aside>
         </section>
 
+        <section className="competencies">
+          <h2 className="section__title">핵심 역량</h2>
+          {COMPETENCIES.map(({ title, items }) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+            </article>
+          ))}
+        </section>
         {/* Experience */}
         <section className="about__experience" aria-labelledby="exp-title">
           <div className="section__header" style={{ marginBottom: 0 }}>
@@ -88,10 +87,10 @@ export default function AboutPage() {
         {/* Certificate */}
         <section className="about__certificate" aria-labelledby="cert-title">
           <div className="section__header" style={{ marginBottom: 0 }}>
-            <h2 id="exp-title" className="section__title">자격증 및 수상</h2>
+            <h2 id="cert-title" className="section__title">학력 · 교육 · 자격증 및 수상</h2>
           </div>
           <div className="certificate__list" role="list">
-            {CERTIFICATE.map((e, i) => (
+            {[{date:'2026',organization:'독학학위제',name:'학사학위',state:'취득'}, ...CERTIFICATE].map((e, i) => (
               <article key={i} className={`certificate__item fade-in fade-in-${(i % 3) + 1}`} role="listitem">
                 <div className="certificate__meta">
                   <span className="certificate__date">{e.date}</span>

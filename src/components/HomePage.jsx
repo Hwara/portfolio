@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS } from '../data/index.js'
+import { PROFILE, FEATURED } from '../data/index.js'
 import ProjectCard from './ProjectCard.jsx'
 import './HomePage.css'
 
@@ -20,6 +20,7 @@ export default function HomePage({ setPage }) {
               <em>{PROFILE.name}</em>입니다.
             </h1>
             <p className="home__hero-desc fade-in fade-in-3">{PROFILE.bio}</p>
+            <p className="summary">산업용 모니터링 장치를 개발한 경험을 바탕으로 AWS와 Kubernetes 환경에서 인프라 자동화와 장애 분석에 집중하고 있습니다.</p>
             <div className="home__hero-cta fade-in fade-in-4">
               <button className="btn btn--primary" onClick={() => navigate('Projects')}>
                 프로젝트 보기 <span aria-hidden="true">→</span>
@@ -27,22 +28,21 @@ export default function HomePage({ setPage }) {
               <button className="btn btn--ghost" onClick={() => navigate('About')}>
                 소개 보기
               </button>
+              <a className="doc" href="/documents/resume.pdf" download>이력서 PDF ↓</a>
+              <a className="doc" href="/documents/portfolio.pdf" download>포트폴리오 PDF ↓</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="home__stats" aria-label="통계">
-        <div className="container">
-          <div className="home__stats-grid">
-            {PROFILE.stats.map((s, i) => (
-              <div key={i} className={`home__stat-item fade-in fade-in-${i + 1}`}>
-                <span className="home__stat-num">{s.num}</span>
-                <span className="home__stat-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
+      <section className="home__highlights" aria-label="주요 경험과 역량">
+        <div className="container home__highlights-grid">
+          {PROFILE.highlights.map(({ title, description }, i) => (
+            <div key={title} className={`home__highlight fade-in fade-in-${i + 1}`}>
+              <h2 lang="en">{title}</h2>
+              <p>{description}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -50,13 +50,13 @@ export default function HomePage({ setPage }) {
       <section className="home__latest" aria-labelledby="latest-title">
         <div className="container">
           <div className="section__header">
-            <h2 id="latest-title" className="section__title">최근 프로젝트</h2>
+            <h2 id="latest-title" className="section__title">대표 프로젝트</h2>
             <button className="section__link" onClick={() => navigate('Projects')}>
               전체 보기 <span aria-hidden="true">→</span>
             </button>
           </div>
           <div className="home__projects-grid">
-            {PROJECTS.slice(0, 3).map((p) => (
+            {FEATURED.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
           </div>

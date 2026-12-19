@@ -1,4 +1,4 @@
-import { useState } from 'react'
+
 import { PROJECTS } from '../data/index.js'
 import ProjectCard from './ProjectCard.jsx'
 import './ProjectsPage.css'
@@ -6,7 +6,8 @@ import './ProjectsPage.css'
 const ALL_CATEGORIES = ['All', ...new Set(PROJECTS.map((p) => p.category))]
 
 export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState('All')
+  const category = location.hash.split('?')[1]
+  const activeFilter = ALL_CATEGORIES.includes(category) ? category : 'All'
 
   const filtered =
     activeFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter)
@@ -28,7 +29,7 @@ export default function ProjectsPage() {
             <button
               key={c}
               className={`filter-btn${activeFilter === c ? ' filter-btn--active' : ''}`}
-              onClick={() => setActiveFilter(c)}
+              onClick={() => { location.hash = '/projects?' + c }}
               aria-pressed={activeFilter === c}
             >
               {c}

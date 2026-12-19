@@ -29,7 +29,7 @@ export default function Nav({ page, setPage }) {
           {/* Logo */}
           <a
             className="nav__logo"
-            href="#"
+            href="#/"
             onClick={(e) => { e.preventDefault(); navigate('Home') }}
             aria-label="홈으로 이동"
           >
@@ -43,8 +43,8 @@ export default function Nav({ page, setPage }) {
               <li key={p}>
                 <a
                   className={`nav__link${page === p ? ' nav__link--active' : ''}`}
-                  href="#"
-                  onClick={(e) => { e.preventDefault(); navigate(p) }}
+                  href={p === "Home" ? "#/" : "#/" + p.toLowerCase()}
+                  onClick={() => setMobileOpen(false)}
                   aria-current={page === p ? 'page' : undefined}
                 >
                   {label}
@@ -82,9 +82,9 @@ export default function Nav({ page, setPage }) {
           <a
             key={p}
             className={`nav__mobile-link${page === p ? ' nav__mobile-link--active' : ''}`}
-            href="#"
+            href={p === "Home" ? "#/" : "#/" + p.toLowerCase()}
             role="menuitem"
-            onClick={(e) => { e.preventDefault(); navigate(p) }}
+            onClick={() => setMobileOpen(false)}
           >
             {label}
           </a>
